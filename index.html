@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Gym Trainer</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<h1>🤖 AI Gym Trainer</h1>
+
+<div class="card">
+  <input id="name" placeholder="Name">
+  <input id="age" type="number" placeholder="Age">
+  <input id="height" type="number" placeholder="Height (cm)">
+  <input id="weight" type="number" placeholder="Weight (kg)">
+  <button onclick="saveProfile()">Save Profile</button>
+</div>
+
+<div class="card">
+  <h3>🏋️ Workout</h3>
+  <select id="workout">
+    <option value="strength">🏋️ Strength</option>
+    <option value="hypertrophy">💪 Hypertrophy</option>
+    <option value="fatloss">🔥 Fat Loss</option>
+    <option value="cardio">❤️ Cardio</option>
+  </select>
+  <button onclick="startWorkout()">Start Workout</button>
+</div>
+
+<div class="card coach">
+  <div class="animation" id="animation"></div>
+  <p id="coachText">Save profile to begin 💪</p>
+</div>
+
+<div class="card">
+  <h3>⏱ Rest Timer</h3>
+  <p id="timer">60</p>
+  <button onclick="startTimer()">Start Rest</button>
+</div>
+
+<div class="card">
+  <h3>📊 Daily Diet</h3>
+  <pre id="output"></pre>
+</div>
+
+<div class="card">
+  <h3>🍽 Weekly Meal Plan</h3>
+  <pre id="mealPlan"></pre>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
